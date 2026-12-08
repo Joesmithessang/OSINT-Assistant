@@ -5,6 +5,7 @@ permissions:
 jobs:
   test:
     strategy:
+      fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
         python: ['3.10', '3.13']
@@ -12,20 +13,18 @@ jobs:
     env:
       PYTHONUTF8: '1'
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python }}
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: '22'
+          package-manager-cache: false
       - run: python bootstrap.py setup
       - name: Python regression tests
-        shell: python
-        run: |
-          import subprocess
-          import bootstrap
-          subprocess.run([str(bootstrap.environment_python()), '-m', 'unittest', '-q'], check=True)
+        # -c keeps the checkout on sys.path; shell: python runs a temporary file elsewhere.
+        run: python -c "import bootstrap, subprocess; subprocess.run([str(bootstrap.environment_python()), '-m', 'unittest', '-q'], check=True)"
       - run: node --check web/app.js
       - run: node --check web/source_directory.js
       - run: node tests/test_manual_tabs.js
