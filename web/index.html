@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="session-token" content="__SESSION_TOKEN__">
+<title>SOC OSINT Assistant</title><link rel="stylesheet" href="/style.css"><script src="/provider_terms.js" defer></script><script src="/source_directory.js" defer></script><script src="/app.js" defer></script>
+</head>
+<body>
+<header class="topbar"><a class="brand" href="/" aria-label="OSINT Assistant home">OSINT Assistant</a><nav aria-label="Workspace actions"><button id="historyButton" class="secondary" type="button">Saved Cases</button><button id="sourcesButton" class="secondary" type="button">Sources</button><button id="settingsButton" class="secondary" type="button">API Keys</button><button id="preferencesButton" class="secondary" type="button">Settings</button><button id="helpButton" class="secondary" type="button">Help</button></nav></header>
+<nav class="section-bar" aria-label="Case navigation"><div class="workspace-nav"><a href="/">New Lookup</a><button id="navCase" type="button" disabled>Current Case</button><button id="navFindings" type="button" disabled>Findings</button><button id="navNotes" type="button" disabled>Case Notes</button><span id="sectionName" class="nav-location">Investigate</span></div></nav>
+<div class="app-shell">
+<aside class="side-panel"><p class="nav-label">WORKSPACE</p><nav aria-label="Main navigation">
+<a href="#workspace" data-page="workspace" aria-current="page">Investigate</a>
+<a href="#workflow" data-page="workflow">Workflow</a>
+<a href="#about" data-page="about">About This Workspace</a>
+</nav><div class="side-case" id="activeCase" hidden><p class="nav-label">CURRENT CASE</p><strong id="activeCaseLabel"></strong><p id="activeIndicator" class="hint"></p><a id="sideReturn" href="#workspace">Return To Findings →</a></div>
+<div class="side-note"><span class="local-dot" aria-hidden="true"></span> Local evidence workspace<p>API enrichment and analyst findings, organized by case.</p></div></aside>
+<main id="appMain">
+<section id="workspace" data-page-panel="workspace" aria-label="Investigation workspace">
+<div class="page-heading"><p class="eyebrow">COLLECT · REVIEW · DOCUMENT</p><h1>Indicator Investigation</h1><p>One place for provider findings, evidence and concise triage notes.</p></div>
+<div id="message" role="alert" hidden></div>
+
+<details id="lookupPanel" class="panel" open><summary>New Indicator Lookup</summary>
+<form id="collectForm">
+<div class="lookup-grid"><label>Case / event ID<input id="eventRef" required maxlength="80" placeholder="CASE-12345" list="eventOptions" autocomplete="off"><datalist id="eventOptions"></datalist></label><label>Indicator<input id="indicator" placeholder="IP, domain, URL or file hash" autocomplete="off" spellcheck="false" maxlength="8192" required></label></div>
+<div id="detection" class="hint" role="status">Enter an indicator to see available sources.</div>
+
+<fieldset><legend>Sources</legend><div id="sources" class="sources"><p class="hint">API and manual options appear here.</p></div></fieldset>
+<fieldset id="urlscanOptions" hidden><legend>URLScan</legend>
+<div class="urlscan-options"><p id="urlscanTarget" class="hint"></p>
+<label id="urlscanVisibilityLabel">Scan visibility<select id="urlscanVisibility"><option value="">Choose visibility…</option><option value="public">Public</option><option value="unlisted">Unlisted</option><option value="private">Private</option></select></label></div>
+<p id="urlscanHint" class="hint"></p></fieldset>
+<div class="actions"><button id="openManualTabs" type="button" class="secondary" disabled>Open Manual Source Tabs ↗</button><button id="collectButton" disabled>Collect Intelligence</button></div><p id="tabsHint" class="hint"></p>
+</form></details>
+<section id="caseWorkspace" class="panel" hidden aria-label="Case indicators"><div class="section-head"><div><p class="eyebrow">CURRENT CASE</p><h2 id="caseHeading">Case Indicators</h2></div><div class="case-actions"><button id="switchCase" class="secondary" type="button">Switch Case</button><button id="addIoc" class="secondary" type="button">Add IOC</button></div></div><div id="caseIoc" class="ioc-list" role="group" aria-label="Indicators in this case"></div><p id="caseIocStatus" class="hint" role="status"></p></section>
+<section id="progress" class="panel" aria-live="polite" hidden><h2>Collecting…</h2><p id="progressText"></p></section>
+<section id="results" hidden>
+<div class="results-heading"><div><p id="resultMode" class="eyebrow"></p><h1 id="resultTitle"></h1><p id="eventTitle" class="hint"></p><p id="coverage" class="hint"></p></div></div>
+<div class="result-tabs" role="tablist" aria-label="Collection results"><button id="findingsTab" type="button" role="tab" aria-selected="true" aria-controls="findingsView">Findings</button><button id="notesTab" type="button" role="tab" aria-selected="false" aria-controls="notesView" tabindex="-1">Notes &amp; Exports</button></div>
+<section id="findingsView" role="tabpanel" aria-labelledby="findingsTab">
+<section id="manualQueuePanel" class="panel" hidden><div class="section-head"><h2>Pending Manual Sources</h2><button id="openQueueTabs" type="button" class="secondary">Open Source Tabs ↗</button></div><p id="queueTabsHint" class="hint"></p><div id="manualQueue"></div></section>
+<div id="providerResults"></div>
+<section id="savedManualPanel" aria-labelledby="manualSourcesHeading" hidden><h2 id="manualSourcesHeading" class="manual-sources-heading">Manually Recorded Sources</h2><div id="manualItems"></div></section>
+<details id="manualPanel" class="panel"><summary>Add Provider Findings</summary>
+<form id="manualForm">
+<div class="form-grid"><label>Source<select id="manualSource"></select></label><label id="findingMethodLabel">Collect using<select id="findingMethod"><option value="manual">Manual entry</option><option value="api">API lookup</option></select></label></div>
+<section id="providerApiPanel" hidden><p id="providerApiHint" class="hint"></p><label id="providerVisibilityLabel" hidden>Scan visibility<select id="providerVisibility"><option value="">Choose visibility</option><option value="public">Public</option><option value="unlisted">Unlisted</option><option value="private">Private</option></select></label><div class="case-actions"><button id="collectProvider" type="button">Collect API Findings</button><button id="providerKeys" type="button" class="secondary" hidden>Manage API Key</button></div><p id="providerApiStatus" role="status"></p></section>
+<fieldset id="manualEntry" class="manual-entry">
+<div id="manualLinks"></div><p class="hint">Leave unavailable fields blank. Enter zero only when observed.</p><div id="structuredFields" class="structured-fields"></div>
+<div class="form-grid"><label>Observed at (with timezone)<input id="manualTime" required></label><label><span id="manualUrlLabel">Provider report URL</span><input id="manualUrl" type="url" data-text-limit="8192" placeholder="https://…" required></label></div>
+
+<label>Additional data<textarea id="manualAdditional" aria-describedby="additionalSourceHint" rows="3" data-text-limit="30000" placeholder="Other analyst-provided information for this source."></textarea></label><p id="additionalSourceHint" class="hint" hidden></p><label class="checkbox-label"><input id="includeAdditional" type="checkbox">Include additional data in OSINT notes</label><p class="hint">Always saved in JSON/CSV; included in notes only when checked.</p><p class="hint">Screenshot ready? Press Ctrl+V while entering findings to attach it.</p>
+<details id="attachmentPanel"><summary>Attach Evidence (Optional)</summary>
+<div id="screenshotDrop" tabindex="0" role="region" aria-label="Evidence attachments">
+<p class="hint">Paste a screenshot with Ctrl+V, drop a file here, or choose a file.</p>
+<input id="evidenceFile" type="file" aria-label="Choose evidence file" accept=".png,.pdf,.txt,.json,.csv,.log" aria-describedby="evidenceHelp">
+<p id="evidenceHelp" class="hint">PNG up to 10 MiB / 40 MP. PDF, TXT, JSON, CSV or LOG up to 5 MiB. Each save can attach one screenshot and one supporting document. To add more, save these findings, then choose Add observation.</p>
+<p id="imageStatus" role="status"></p><img id="screenshotPreview" alt="Evidence preview" hidden><button id="removeScreenshot" type="button" class="secondary" hidden>Remove Image</button>
+<div id="artifactSelection" hidden><p id="artifactStatus" role="status"></p><button id="removeArtifact" type="button" class="secondary">Remove File</button></div>
+</div></details>
+<div class="save-review"><label>Review outcome<select id="manualOutcome"><option value="recorded">Findings recorded</option><option value="no_results">No matching results</option><option value="unavailable">Unable to review</option></select></label><button id="cancelManualEdit" type="button" class="secondary" hidden>Cancel Edit</button><button id="saveManual" type="submit">Save Findings</button></div><p id="manualStatus" role="status"></p>
+</fieldset></form></details>
+<details id="qualityPanel" class="panel"><summary id="qualityHeading">Evidence Coverage</summary><ul id="qualityList"></ul></details>
+</section>
+<section id="notesView" role="tabpanel" aria-labelledby="notesTab" hidden>
+<section id="triagePanel" class="panel"><div class="section-head"><div><h2>Case Triage Note</h2><span id="noteMode" class="hint">Generated from findings</span></div><div class="case-actions"><button id="editNotes" class="secondary" type="button" disabled>Edit Note</button><button id="saveNotes" type="button" hidden>Save Note</button><button id="cancelNotes" class="secondary" type="button" hidden>Cancel</button><button id="restoreNotes" class="secondary" type="button" hidden>Restore Generated Note</button><button id="copyNotes" class="secondary" type="button">Copy Notes</button></div></div><p id="noteNotice" class="note-notice" role="status" hidden></p><textarea id="triagePreview" aria-label="OSINT triage notes" readonly rows="18"></textarea><p id="notesStatus" role="status"></p></section>
+<section class="panel"><h2>Export Evidence</h2><div class="downloads"><button class="secondary" data-download="evidence.json">Indicator JSON</button><button class="secondary" data-download="evidence.csv">Indicator CSV</button><button class="secondary" id="caseNotesDownload">Case Triage Note</button><button class="secondary" data-download="evidence.zip">Indicator Bundle</button><button class="secondary" id="eventBundle">Entire Case Bundle</button></div><p id="savedPath" class="hint saved-path"></p></section>
+</section></section>
+</section>
+<section id="workflow" data-page-panel="workflow" hidden>
+<div class="page-heading"><p class="eyebrow">ANALYST GUIDE</p><h1>From Indicator To Documented Findings</h1><p>A repeatable process with room for analyst judgment.</p></div>
+<div class="guide-step"><span class="step-number">01</span><div><h2>Start With A Case</h2><p>Enter your case or event ID, then paste an IP, domain, URL or file hash. Choose Add IOC to add another indicator to the same case. Use the case indicator list to switch between them. A single indicator is labelled IOC; multiple indicators are labelled IOC-1, IOC-2 and so on.</p><p class="hint">Example: CASE-12345. Defanged indicators are normalized automatically.</p></div></div>
+<div class="guide-step"><span class="step-number">02</span><div><h2>Choose How To Collect</h2><p>Select API, Manual or both for each source. API lookups use your configured provider accounts. Manual entry works without API credentials.</p><div class="guide-callout">Use <strong>Sources</strong> to explore coverage and <strong>API keys</strong> to manage credentials. Manual review does not require a key.</div></div></div>
+<div class="guide-step"><span class="step-number">03</span><div><h2>Review And Attach Evidence</h2><p>Check provider dates and findings. Open report links, enter relevant fields and paste a screenshot with Ctrl+V or choose a supporting file. Set the review outcome, then save.</p><p class="hint">Additional data is always retained. Select its checkbox only when it belongs in the notes.</p></div></div>
+<div class="guide-step"><span class="step-number">04</span><div><h2>Document And Export</h2><p>Open Notes &amp; exports to copy the concise note or download JSON, CSV and evidence bundles. Saved cases lets you resume later; edits update saved findings, notes and exports directly.</p></div></div>
+<a class="text-action" href="#workspace">Start an investigation →</a>
+</section>
+<section id="about" data-page-panel="about" hidden>
+<div class="page-heading"><p class="eyebrow">PURPOSE &amp; SCOPE</p><h1>OSINT, Organized For Triage</h1><p>Consistent evidence collection without losing the context behind a finding.</p></div>
+<div class="about-grid"><section class="editorial-section"><h2>What It Does</h2><p>Brings API results, manual observations and supporting evidence into a case-based workspace. Turns recorded facts into predictable, source-attributed notes.</p></section><section class="editorial-section"><h2>What The Analyst Decides</h2><p>Which sources to consult, whether findings are relevant and what the indicator means for the case. Successful collection and zero detections are not a benign verdict.</p></section></div>
+<section class="editorial-section"><h2>Evidence You Can Take With You</h2><dl class="output-guide"><div><dt>JSON / CSV</dt><dd>Complete saved findings, provenance and optional analyst details.</dd></div><div><dt>Triage notes</dt><dd>A concise, deterministic summary for your case documentation.</dd></div><div><dt>Evidence bundles</dt><dd>Indicator or entire-case exports with attachments and integrity manifests.</dd></div></dl></section>
+<section class="editorial-section"><h2>Fits Your Workflow</h2><p>Run independently or alongside a SOC runbook. Evidence stays in local case folders; selected Live queries send the indicator to those providers. Saved keys stay in Windows Credential Manager.</p><p class="hint">Built for a single analyst on localhost. Provider access and available fields depend on the source and account. Manifest hashes check integrity; they are not digital signatures.</p></section>
+<a class="text-action" href="#workflow">See the workflow →</a>
+</section>
+</main></div>
+<dialog id="history"><div class="section-head"><h2>Saved Cases</h2><button id="closeHistory" type="button" class="secondary">Close</button></div><label>Find a case or indicator<input id="historySearch" type="search" placeholder="Case ID or indicator"></label><p id="historyHint" class="hint"></p><div id="historyRows"></div></dialog>
+<dialog id="sourceDirectory"><div class="section-head"><h2>OSINT Sources</h2><button id="closeSources" type="button" class="secondary">Close</button></div><p class="hint">All sources in this workspace. Lookup forms show only those that support your indicator.</p><div id="directoryRows"></div><p id="directoryStatus" role="status"></p></dialog>
+<dialog id="settings"><div class="section-head"><h2>API Keys</h2><button id="closeSettings" type="button" class="secondary">Close</button></div><p id="keyStorageHint" class="hint"></p><p id="keyStatus" role="status"></p><div id="settingsRows"></div></dialog>
+
+<footer>OSINT Assistant 1.0 · Local case workspace</footer>
+<dialog id="preferencesDialog"><div class="section-head"><h2>Workspace Settings</h2><button id="closePreferences" type="button" class="secondary">Close</button></div>
+<p class="hint">Saved in this workspace and used next time you open it. RDAP stays first. Your edited case notes are kept.</p>
+<form id="preferencesForm"><label>Note Source Order<select id="noteOrderMode"><option value="size">Automatic: Shortest First</option><option value="custom">Custom Order</option></select></label><div id="sourceOrderRows"></div>
+<label class="checkbox-label"><input id="collapseAfterSave" type="checkbox">Collapse Add Provider Findings After Saving</label>
+<label class="checkbox-label"><input id="compactLayout" type="checkbox">Use Compact Spacing</label>
+<div class="actions"><button type="submit">Save Settings</button><button id="resetPreferences" type="button" class="secondary">Restore Defaults</button></div><p id="preferencesStatus" role="status"></p></form></dialog>
+</body></html>

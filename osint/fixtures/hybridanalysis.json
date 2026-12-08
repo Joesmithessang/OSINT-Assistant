@@ -1,0 +1,16 @@
+{
+  "sha256s": [
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  ],
+  "reports": [
+    {
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "threat_score": 60,
+      "verdict": "suspicious",
+      "environment_id": 160,
+      "domains": [
+        "fixture.example"
+      ]
+    }
+  ]
+}

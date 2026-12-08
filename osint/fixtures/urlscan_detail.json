@@ -1,0 +1,51 @@
+{
+  "data": {
+    "redirects": []
+  },
+  "verdicts": {
+    "overall": {
+      "malicious": false,
+      "score": 0
+    },
+    "urlscan": {
+      "malicious": false,
+      "hasVerdicts": false,
+      "score": 0,
+      "categories": []
+    }
+  },
+  "page": {
+    "title": "Synthetic fixture details",
+    "ip": "192.0.2.10",
+    "asn": "AS64500",
+    "asnname": "Example network",
+    "country": "ZZ",
+    "server": "Synthetic HTTP server",
+    "status": "200",
+    "tlsIssuer": "Synthetic Example CA"
+  },
+  "stats": {
+    "dataLength": 2048,
+    "requests": 3
+  },
+  "lists": {
+    "ips": [
+      "192.0.2.10"
+    ],
+    "domains": [
+      "fixture.example"
+    ],
+    "countries": [
+      "ZZ"
+    ],
+    "asns": [
+      "AS64500"
+    ]
+  },
+  "task": {
+    "uuid": "00000000-0000-4000-a000-000000000001",
+    "time": "2023-11-14T00:00:00Z",
+    "url": "https://fixture.example/",
+    "visibility": "private"
+  }
+}

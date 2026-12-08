@@ -1,0 +1,48 @@
+{
+  "data": {
+    "attributes": {
+      "last_analysis_stats": {
+        "malicious": 2,
+        "suspicious": 1,
+        "harmless": 7,
+        "undetected": 12
+      },
+      "last_analysis_date": 1700000000,
+      "reputation": -3,
+      "last_dns_records": [
+        {
+          "type": "A",
+          "value": "192.0.2.10",
+          "ttl": 300
+        },
+        {
+          "type": "MX",
+          "value": "mail.fixture.example",
+          "priority": 10
+        }
+      ],
+      "last_dns_records_date": 1700000000,
+      "last_https_certificate": {
+        "issuer": {
+          "O": "Synthetic Example CA"
+        },
+        "validity": {
+          "not_before": "2023-01-01 00:00:00",
+          "not_after": "2024-01-01 00:00:00"
+        }
+      },
+      "last_https_certificate_date": 1700000000,
+      "registrar": "Synthetic registrar",
+      "tags": [
+        "synthetic-fixture"
+      ],
+      "last_analysis_results": {
+        "Example engine": {
+          "category": "suspicious",
+          "result": "Synthetic example",
+          "method": "blacklist"
+        }
+      }
+    }
+  }
+}

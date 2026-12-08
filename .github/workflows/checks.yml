@@ -1,0 +1,33 @@
+name: Checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ['3.10', '3.13']
+    runs-on: ${{ matrix.os }}
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python bootstrap.py setup
+      - name: Python regression tests
+        shell: python
+        run: |
+          import subprocess
+          import bootstrap
+          subprocess.run([str(bootstrap.environment_python()), '-m', 'unittest', '-q'], check=True)
+      - run: node --check web/app.js
+      - run: node --check web/source_directory.js
+      - run: node tests/test_manual_tabs.js
+      - run: node tests/test_provider_terms.js
+      - run: python bootstrap.py package
