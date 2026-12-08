@@ -79,7 +79,8 @@ class IntegrationTests(unittest.TestCase):
             self.assertEqual(process.returncode, 0, process.stderr)
             result = json.loads(process.stdout)
             self.assertEqual(result['overall_status'], 'manual_pending')
-            self.assertEqual(Path(result['artifacts']['evidence.json']).parent.parent, Path(tmp) / 'CLI-QA')
+            # Windows TEMP may use an 8.3 alias while exported paths use the full name.
+            self.assertTrue(Path(result['artifacts']['evidence.json']).parent.parent.samefile(Path(tmp) / 'CLI-QA'))
 
     def test_launcher_forwards_help(self):
         with patch.object(sys, 'argv', ['bootstrap.py', 'collect', '--help']), patch('bootstrap.subprocess.run') as command:
