@@ -332,10 +332,14 @@ class Handler(BaseHTTPRequestHandler):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--port', type=int, default=8765)
+    parser.add_argument('--open-browser', action='store_true', help='Open the local workspace in your default browser')
     parser.add_argument('--output', default=str(Path(__file__).parent / 'investigations'))
     args = parser.parse_args()
     with Server(args.port, args.output) as server:
         print(f'Open http://127.0.0.1:{server.server_port} in your browser. Press Ctrl+C to stop.', flush=True)
+        if args.open_browser:
+            import webbrowser
+            webbrowser.open(f'http://127.0.0.1:{server.server_port}')
         try:
             server.serve_forever()
         except KeyboardInterrupt:

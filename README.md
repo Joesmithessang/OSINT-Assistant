@@ -2,7 +2,11 @@
 
 A local SOC workspace for collecting OSINT, organizing findings by case, and producing concise triage notes. Version 1.0.0.
 
+[Download the Word analyst guide](docs/OSINT-Assistant-Analyst-Guide.docx) for the methodology, offline setup, analyst workflow and API usage/licensing table. The guide is included in both release ZIPs. Licensing and pricing references retain their stated review date; check current provider terms before deployment.
+
 ## Start
+
+**Work laptop blocks PyPI?** Use the [offline installation bundle](docs/offline_installation.md): extract it, open **Setup.cmd**, then **Start.cmd**. Dependencies are included; Python must already be installed. API access still requires permitted network access.
 
 Requires Python 3.10 or newer. From this folder:
 

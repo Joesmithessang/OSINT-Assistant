@@ -45,6 +45,8 @@ Run the Python suite, JS syntax and the two JS regression scripts listed in READ
 
 ## Working rules
 
+Offline distribution uses tools/build_offline_bundle.py: source allowlist plus universal dependency wheels and a hash manifest, never local data or credentials. Bootstrap setup automatically uses bundled wheels with no index access, no dependency downloads, and hash checking; source-only setup remains available. Setup.cmd and Start.cmd support Windows analysts. Python is still required; API network/proxy/certificate permissions are separate from installation.
+
 Preserve credentials, user records, and other contributors' changes. Do not delete historical data just because backward compatibility is unnecessary. The requested test reset has not been authorized yet; a private IOC inventory has been extracted first. Never package investigations, local-data, archives or secrets. Do not print credentials.
 
 Keep UI concise, useful and provider-labelled. Use progressive disclosure. Source-specific refinements follow analyst samples; do not independently claim complete provider website/API parity. Prefer focused changes and meaningful tests over speculative abstractions or new infrastructure. No browser automation/OCR dependencies, external note-writing model, database, or frontend build step is needed.

@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased — Offline Team Installation
+
+- Offline release builder bundles universal dependency wheels with SHA-256 checks; cases and keys remain excluded.
+- Setup automatically uses bundled dependencies without contacting a package index, and checks installed dependencies.
+- Windows Setup/Start shortcuts, optional browser launch, incomplete-setup guidance, and team installation documentation.
+- Updated Word analyst guide included in the repository and both release bundles, with offline setup and the API licensing reference table.
+
 ## 1.0.0 — 2026-12-07
 
 - Case-organized collection for multiple indicators, with JSON/CSV and combined triage notes.

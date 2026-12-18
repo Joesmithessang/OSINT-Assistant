@@ -16,3 +16,4 @@ local-data/
 *.log
 .coverage
 htmlcov/
+wheelhouse/
