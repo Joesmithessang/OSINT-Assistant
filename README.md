@@ -1,21 +1,22 @@
 # OSINT Assistant
 
-A local SOC workspace for collecting OSINT, organizing findings by case, and producing concise triage notes. Version 1.0.0.
+A local SOC workspace for collecting OSINT, organizing findings by case, and producing concise triage notes. Version 1.0.1.
 
-[Download the Word analyst guide](docs/OSINT-Assistant-Analyst-Guide.docx) for the methodology, offline setup, analyst workflow and API usage/licensing table. The guide is included in both release ZIPs. Licensing and pricing references retain their stated review date; check current provider terms before deployment.
+[Download the Word analyst guide](docs/OSINT-Assistant-Analyst-Guide.docx) for the methodology, starting the application, analyst workflow and API usage/licensing table. The guide is included in both release ZIPs. Licensing and pricing references retain their stated review date; check current provider terms before deployment.
 
 ## Start
 
-**Work laptop blocks PyPI?** Use the [offline installation bundle](docs/offline_installation.md): extract it, open **Setup.cmd**, then **Start.cmd**. Dependencies are included; Python must already be installed. API access still requires permitted network access.
+Download **[osint-assistant.zip from GitHub Releases](https://github.com/Joesmithessang/OSINT-Assistant/releases/latest)** and extract it. All required libraries are included. Python 3.10 or newer must already be installed.
 
-Requires Python 3.10 or newer. From this folder:
+From the extracted application folder:
 
 ```powershell
-python bootstrap.py setup
 python bootstrap.py web
 ```
 
-Open **http://127.0.0.1:8765**. Stop the server with Ctrl+C. No database, browser driver, Node runtime or external note-writing service is required to use the application.
+Open **http://127.0.0.1:8765**. Add `--open-browser` to open it automatically, or use **Start.cmd** on Windows. Stop with Ctrl+C. No setup, pip installation or virtual environment is needed. Cases and notes stay local; live provider lookups need permitted network access.
+
+See [installation and troubleshooting](docs/installation.md). GitHub's automatic **Source code** download is for contributors and does not contain bundled libraries.
 
 ## Workflow
 
@@ -72,6 +73,8 @@ Choose sources explicitly. A manual-only lookup makes no provider requests. `--r
 
 ## Development
 
+Source contributors run `python bootstrap.py setup` first. Build the standard application ZIP with `python tools/build_release.py`, then validate it with `python tools/check_release.py`.
+
 ```powershell
 .venv/Scripts/python.exe -m unittest -q
 node --check web/app.js
@@ -81,7 +84,7 @@ node tests/test_manual_tabs.js
 python bootstrap.py package
 ```
 
-Node is needed only for frontend checks. Tests use mocked network responses and fixtures; they do not require real API keys. The source ZIP is `dist/soc-osint-assistant.zip`. It excludes saved investigations, credentials, local IOC inventories, archives and virtual environments.
+Node is needed only for frontend checks. Tests use mocked network responses and fixtures; they do not require real API keys. The contributor source ZIP is `dist/osint-assistant-source.zip`. It excludes saved investigations, credentials, local IOC inventories, archives and virtual environments.
 
 | Location | Purpose |
 | --- | --- |

@@ -83,7 +83,6 @@ class IntegrationTests(unittest.TestCase):
             self.assertTrue(Path(result['artifacts']['evidence.json']).parent.parent.samefile(Path(tmp) / 'CLI-QA'))
 
     def test_launcher_forwards_help(self):
-        with patch.object(sys, 'argv', ['bootstrap.py', 'collect', '--help']), patch('bootstrap.subprocess.run') as command:
-            command.return_value.returncode = 0
+        with patch.object(sys, 'argv', ['bootstrap.py', 'collect', '--help']), patch('bootstrap.bundled_libraries', return_value=True), patch('bootstrap.launch', return_value=0) as command:
             self.assertEqual(bootstrap.main(), 0)
-            self.assertIn('--help', command.call_args.args[0])
+            self.assertIn('--help', command.call_args.args[1])

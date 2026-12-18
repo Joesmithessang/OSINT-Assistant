@@ -24,6 +24,6 @@ Only select providers/indicators intended for live testing; there is no Demo mod
 
 ## Release
 
-Update `osint.__version__` and CHANGELOG, run checks, and build `dist/soc-osint-assistant.zip`. Review the archive contents before sharing. The ZIP contains code, docs, tests and fixtures, never local investigations or credentials. Select a license before distributing under an open-source license; none is implied by this repository preparation.
+Update `osint.__version__` and CHANGELOG, run checks, then run `python tools/build_release.py` and `python tools/check_release.py`. Publish the tested `dist/osint-assistant.zip` and checksum as GitHub Release assets for the matching commit. The standard ZIP includes ready-to-import libraries, their licenses, code and the Word guide, never local cases or keys. `python bootstrap.py package` builds a separate contributor source ZIP. Update pinned hashes in `requirements-bundle.txt` deliberately when upgrading libraries. Select a license before distributing the application under an open-source license; none is implied by this repository preparation.
 
 For the first repository push, use the extracted source ZIP from `python bootstrap.py package`. It contains application code, tests, fixtures and documentation only. Do not copy investigations, screenshots, local inventories, credentials, workspace settings, virtual environments or archives into the repository. Set the repository remote only after the owner supplies it.

@@ -17,3 +17,5 @@ local-data/
 .coverage
 htmlcov/
 wheelhouse/
+vendor/
+bundled-libraries.json

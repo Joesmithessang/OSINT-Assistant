@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1 — 2026-12-17
+
+- Standard release includes ready-to-import libraries; start with `python bootstrap.py web` and no setup.
+- Bundled launches stay inside the installed Python process and ignore old virtual environments.
+- Pinned library hashes, retained third-party licenses, release smoke checks and updated analyst documentation.
+
 ## Unreleased â€” Offline Team Installation
 
 - Offline release builder bundles universal dependency wheels with SHA-256 checks; cases and keys remain excluded.

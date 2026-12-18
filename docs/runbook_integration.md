@@ -1,9 +1,8 @@
 # Standalone and runbook integration
 
-Copy/extract the source package into an independent folder or a SOC repository. The assistant has no dependency on the parent runbook. Run setup in each copy to create its own virtual environment. Existing Windows Credential Manager keys are scoped to the current user/machine, not copied into the repo.
+Extract the standard application release (including vendor and bundled-libraries.json) into an independent folder or a SOC repository. The assistant has no dependency on the parent runbook. Use installed Python directly; no setup or virtual environment is needed. Existing Windows Credential Manager keys are scoped to the current user/machine, not copied into the repo.
 
 ```powershell
-python bootstrap.py setup
 python bootstrap.py web
 python bootstrap.py collect iana.org --case CASE-12345 --sources rdap --result-json --fail-on-incomplete
 ```

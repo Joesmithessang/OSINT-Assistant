@@ -8,7 +8,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
-        python: ['3.10', '3.13']
+        python: ['3.10', '3.11', '3.13']
     runs-on: ${{ matrix.os }}
     env:
       PYTHONUTF8: '1'
@@ -30,3 +30,7 @@ jobs:
       - run: node tests/test_manual_tabs.js
       - run: node tests/test_provider_terms.js
       - run: python bootstrap.py package
+      - name: Build standard application release
+        run: python tools/build_release.py
+      - name: Validate release without setup or site packages
+        run: python tools/check_release.py
